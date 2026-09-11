@@ -1,0 +1,26 @@
+long_name: Speculative Decoding Benchmark on AIC100
+shortname: spd-benchmark-aic100
+description: >-
+  Compares baseline decoding, draft-model Speculative Decoding, and Prompt Lookup Decoding
+  on Qualcomm AIC100 via vLLM, measuring TTFT, TPOT, and throughput.
+technology:
+  - Generative AI
+platforms:
+  - CloudAI-Playground
+  - AIC100 Ultra
+hardware:
+  - AIC100 Ultra
+software_tools:
+  - Linux
+  - Ubuntu
+ai_models:
+  - Llama-3.1-8B-Instruct
+  - Llama-3.2-1B-Instruct
+topics_tools:
+  - vLLM
+  - Speculative Decoding
+  - Prompt Lookup Decoding
+  - QAIC
+  - LLM Benchmark
+peripherals_sensors: []
+picture: images/spd_architecture.svg
