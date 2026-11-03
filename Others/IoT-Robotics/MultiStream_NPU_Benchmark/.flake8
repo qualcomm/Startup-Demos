@@ -1,0 +1,11 @@
+[flake8]
+max-line-length = 100
+# E203/W503: black-compatible. E501: line length handled by black.
+# E265: block-comment style — the parent repo's MIT license header uses
+#       "#===--filename--===//" which trips E265.
+extend-ignore = E203, W503, E501, E265
+exclude =
+    __pycache__,
+    .git,
+    .venv,
+    venv
