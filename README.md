@@ -168,6 +168,9 @@ This repository is a collection of demo applications that highlight the capabili
       <a href="./Others/IoT-Robotics/LED_Matrix_Generator/" title="Convert images to animated LED matrix displays with AI-powered effects like edge detection, morphological operations, and wave distortions for 13x8 LED matrices.">
         <img src="https://img.shields.io/badge/led--matrix--generator-2026.11.11-grey?style=flat-square&labelColor=orange" alt="LED Matrix Generator"/>
       </a><br>
+      <a href="./Others/IoT-Robotics/MultiStream_NPU_Benchmark/" title="Prepare frames from multiple videos offline and benchmark a QNN context with the official qnn-net-run tool.">
+        <img src="https://img.shields.io/badge/multistream--npu-2026.11.26-grey?style=flat-square&labelColor=orange" alt="Offline Multi-Stream NPU Benchmark"/>
+      </a><br>
       <a href="./Others/IoT-Robotics/Smart_Guide_Cane/" title="An Arduino UNO Q guide cane uses vision for traffic-light recognition and obstacle awareness, with voice feedback and buzzer alerts.">
         <img src="https://img.shields.io/badge/smart--guide--cane-2026.11.11-grey?style=flat-square&labelColor=orange" alt="Smart Guide Cane"/>
       </a><br>
