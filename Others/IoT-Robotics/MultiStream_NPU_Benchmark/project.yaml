@@ -1,0 +1,22 @@
+long_name: Offline Multi-Stream NPU Benchmark
+shortname: multistream-npu
+description: Prepare frames from multiple videos offline and benchmark a QNN context with the official qnn-net-run tool.
+technology:
+  - Other applications
+platforms:
+  - IoT-Robotics
+  - RB3 Gen2
+hardware:
+  - QCS6490
+software_tools:
+  - Linux
+  - Qualcomm AI Hub
+ai_models:
+  - YOLOX
+topics_tools:
+  - NPU Benchmarking
+  - QNN
+  - Multi-Stream Inference
+  - qnn-net-run
+peripherals_sensors: []
+picture: assets/app_sample.png
