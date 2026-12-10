@@ -228,6 +228,9 @@ This repository is a collection of demo applications that highlight the capabili
       <a href="./GenAI/CloudAI-Playground/OpenClaw_Local_LLM_Agent_with_vLLM/" title="A sample demonstrating how to build a tool-enabled AI agent by integrating OpenClaw with a locally hosted vLLM service.">
         <img src="https://img.shields.io/badge/open--claw--local--llm-2026.11.11-grey?style=flat-square&labelColor=brightgreen" alt="OpenClaw Local LLM Agent with vLLM"/>
       </a><br>
+      <a href="./GenAI/CloudAI-Playground/Speculative_Decoding_Benchmark_on_AIC100/" title="Compares baseline decoding, draft-model Speculative Decoding, and Prompt Lookup Decoding on Qualcomm AIC100 via vLLM, measuring TTFT, TPOT, and throughput.">
+        <img src="https://img.shields.io/badge/spd--benchmark--aic100-2026.11.24-grey?style=flat-square&labelColor=brightgreen" alt="Speculative Decoding Benchmark on AIC100"/>
+      </a><br>
       <a href="./GenAI/CloudAI-Playground/traffic_ai_agent/" title="An on‑prem traffic AI demo with real‑time decisions and LLM explanations on Cloud AI 100 Ultra.">
         <img src="https://img.shields.io/badge/traffic--ai--agent-2026.11.11-grey?style=flat-square&labelColor=brightgreen" alt="Traffic AI Agent – Dual Intersection (On‑Prem, Analysis)"/>
       </a><br>
