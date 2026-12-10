@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="940" viewBox="0 0 1600 940" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif">
+  <title>Speculative Decoding Benchmark on AIC100 - how it works</title>
+  <defs>
+    <marker id="arw" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M1,1 L11,6 L1,11" fill="none" stroke="#5B5F66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      .mono { font-family: Consolas, "DejaVu Sans Mono", Menlo, monospace; }
+      .flow { stroke: #5B5F66; stroke-width: 3; fill: none; stroke-linecap: round; marker-end: url(#arw); }
+      .lbl  { font-size: 17px; fill: #1F2937; }
+      .name { font-size: 23px; font-weight: 700; fill: #111827; }
+      .sub  { font-size: 16px; fill: #6B7280; }
+      .term { font-size: 14px; fill: #E5E7EB; }
+      .dim  { font-size: 14px; fill: #9CA3AF; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="940" fill="#F7F7F7"/>
+
+  <!-- ============ Left: what the user sees ============ -->
+  <rect x="40" y="170" width="570" height="570" rx="20" fill="#2A2E35"/>
+  <rect x="58" y="188" width="534" height="534" rx="12" fill="#3E9D9F"/>
+  <rect x="78" y="208" width="494" height="494" rx="10" fill="#FFFFFF"/>
+  <circle cx="100" cy="230" r="6" fill="#EF4444"/>
+  <circle cx="120" cy="230" r="6" fill="#F59E0B"/>
+  <circle cx="140" cy="230" r="6" fill="#22C55E"/>
+  <text x="100" y="268" class="mono" font-size="18" font-weight="700" fill="#111827">Speculative Decoding Benchmark</text>
+
+  <rect x="96" y="286" width="458" height="134" rx="8" fill="#111827"/>
+  <text x="112" y="312" class="mono term">$ python3 run_benchmark.py \</text>
+  <text x="112" y="333" class="mono term" xml:space="preserve">    --execute --mode pld</text>
+  <text x="112" y="356" class="mono dim">[pld] saved -&gt; results/pld_....json</text>
+  <text x="112" y="384" class="mono term">$ python3 analyze_results.py</text>
+  <text x="112" y="405" class="mono dim">Saved comparison CSV -&gt; results/...</text>
+
+  <rect x="96" y="434" width="458" height="250" rx="8" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+  <text x="112" y="462" font-size="15" font-weight="700" fill="#111827">Output throughput (tok/s)</text>
+  <text x="538" y="462" text-anchor="end" font-size="13" fill="#6B7280">↑ higher is better</text>
+
+  <text x="112" y="500" font-size="14" fill="#374151">Baseline</text>
+  <rect x="210" y="484" width="257" height="24" rx="4" fill="#9CA3AF"/>
+  <text x="475" y="501" class="mono" font-size="14" fill="#374151">3.67</text>
+
+  <text x="112" y="544" font-size="14" fill="#374151">Draft SD</text>
+  <rect x="210" y="528" width="174" height="24" rx="4" fill="#2E8B57"/>
+  <text x="392" y="545" class="mono" font-size="14" fill="#374151">2.48</text>
+
+  <text x="112" y="588" font-size="14" fill="#374151">PLD</text>
+  <rect x="210" y="572" width="265" height="24" rx="4" fill="#D97706"/>
+  <text x="483" y="589" class="mono" font-size="14" fill="#374151">3.79</text>
+
+  <text x="112" y="636" font-size="12.5" fill="#6B7280">Example run from README Chapter 7</text>
+  <text x="112" y="656" font-size="12.5" fill="#6B7280">(1 prompt per mode — a functional demo, not a full benchmark)</text>
+
+  <text x="325" y="790" text-anchor="middle" class="mono" font-size="26" font-weight="700" fill="#111827">Your terminal</text>
+  <text x="325" y="822" text-anchor="middle" class="mono" font-size="18" fill="#6B7280">docker exec -it spd-bench bash</text>
+
+  <!-- ============ Right: AIC100 host ============ -->
+  <rect x="690" y="110" width="870" height="760" fill="none" stroke="#8A8F98" stroke-width="2" stroke-dasharray="10 7"/>
+  <text x="714" y="150" class="mono" font-size="25" font-weight="700" fill="#111827">AIC100 host · Docker container</text>
+  <rect x="720" y="170" width="810" height="680" rx="22" fill="#DCEFEF" opacity="0.55"/>
+
+  <!-- vLLM server modes (chips) -->
+  <rect x="977"  y="182" width="130" height="32" rx="16" fill="#EEF1F6" stroke="#6B7280" stroke-width="1.5"/>
+  <text x="1042" y="204" text-anchor="middle" class="mono" font-size="14.5" fill="#374151">Baseline :8000</text>
+  <rect x="1115" y="182" width="130" height="32" rx="16" fill="#E8F5EE" stroke="#2E8B57" stroke-width="1.5"/>
+  <text x="1180" y="204" text-anchor="middle" class="mono" font-size="14.5" fill="#1E6B43">Draft SD :8001</text>
+  <rect x="1253" y="182" width="130" height="32" rx="16" fill="#FFF3E6" stroke="#D97706" stroke-width="1.5"/>
+  <text x="1318" y="204" text-anchor="middle" class="mono" font-size="14.5" fill="#9A4F03">PLD :8002</text>
+  <text x="1180" y="240" text-anchor="middle" class="sub" font-size="15">start one mode at a time</text>
+
+  <!-- vLLM server node -->
+  <circle cx="1180" cy="330" r="66" fill="#7C5CDB"/>
+  <g stroke="#FFFFFF" stroke-width="3" fill="none">
+    <line x1="1180" y1="300" x2="1152" y2="322"/><line x1="1180" y1="300" x2="1208" y2="322"/>
+    <line x1="1152" y1="322" x2="1162" y2="356"/><line x1="1208" y1="322" x2="1198" y2="356"/>
+    <line x1="1162" y1="356" x2="1198" y2="356"/><line x1="1152" y1="322" x2="1208" y2="322"/>
+    <line x1="1180" y1="300" x2="1180" y2="330"/><line x1="1180" y1="330" x2="1162" y2="356"/><line x1="1180" y1="330" x2="1198" y2="356"/>
+  </g>
+  <g fill="#FFFFFF">
+    <circle cx="1180" cy="300" r="7"/><circle cx="1152" cy="322" r="7"/><circle cx="1208" cy="322" r="7"/>
+    <circle cx="1162" cy="356" r="7"/><circle cx="1198" cy="356" r="7"/><circle cx="1180" cy="330" r="6"/>
+  </g>
+  <text x="1180" y="436" text-anchor="middle" class="mono name">vLLM server</text>
+  <text x="1180" y="462" text-anchor="middle" class="sub">Llama-3.1-8B-Instruct</text>
+
+  <!-- AIC100 Ultra card node -->
+  <rect x="1390" y="270" width="150" height="120" rx="10" fill="#0F8B8D"/>
+  <rect x="1432" y="296" width="66" height="56" rx="6" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+  <rect x="1448" y="310" width="34" height="28" rx="3" fill="#FFFFFF"/>
+  <g stroke="#FFFFFF" stroke-width="3">
+    <line x1="1446" y1="286" x2="1446" y2="296"/><line x1="1465" y1="286" x2="1465" y2="296"/><line x1="1484" y1="286" x2="1484" y2="296"/>
+    <line x1="1422" y1="310" x2="1432" y2="310"/><line x1="1422" y1="338" x2="1432" y2="338"/>
+    <line x1="1498" y1="310" x2="1508" y2="310"/><line x1="1498" y1="338" x2="1508" y2="338"/>
+  </g>
+  <g fill="#F2C14E">
+    <rect x="1414" y="372" width="10" height="12"/><rect x="1430" y="372" width="10" height="12"/><rect x="1446" y="372" width="10" height="12"/>
+    <rect x="1474" y="372" width="10" height="12"/><rect x="1490" y="372" width="10" height="12"/><rect x="1506" y="372" width="10" height="12"/>
+  </g>
+  <text x="1465" y="428" text-anchor="middle" class="mono name">AIC100 Ultra</text>
+  <text x="1465" y="454" text-anchor="middle" class="sub">same card for</text>
+  <text x="1465" y="474" text-anchor="middle" class="sub">all three modes</text>
+
+  <!-- run_benchmark.py node -->
+  <circle cx="850" cy="470" r="64" fill="#3253DC"/>
+  <path d="M828,436 h32 l14,14 v54 h-46 z" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M860,436 v14 h14" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
+  <text x="851" y="486" text-anchor="middle" class="mono" font-size="17" font-weight="700" fill="#FFFFFF">&lt;/&gt;</text>
+  <text x="850" y="562" text-anchor="middle" class="mono name">run_benchmark.py</text>
+
+  <!-- results JSON node -->
+  <path d="M816,630 h46 l20,20 v74 h-66 z" fill="#FFFFFF" stroke="#7C3AED" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M862,630 v20 h20" fill="none" stroke="#7C3AED" stroke-width="3" stroke-linejoin="round"/>
+  <text x="849" y="694" text-anchor="middle" class="mono" font-size="15" font-weight="700" fill="#7C3AED">JSON</text>
+  <text x="850" y="760" text-anchor="middle" class="mono" font-size="19" font-weight="700" fill="#111827">results/</text>
+
+  <!-- analyze_results.py node -->
+  <circle cx="1130" cy="680" r="58" fill="#16A34A"/>
+  <g fill="#FFFFFF">
+    <rect x="1102" y="684" width="14" height="24" rx="2"/>
+    <rect x="1123" y="660" width="14" height="48" rx="2"/>
+    <rect x="1144" y="672" width="14" height="36" rx="2"/>
+  </g>
+  <line x1="1096" y1="712" x2="1164" y2="712" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+  <text x="1130" y="606" text-anchor="middle" class="mono name">analyze_results.py</text>
+
+  <!-- ============ Flows ============ -->
+  <!-- terminal -> run_benchmark -->
+  <line x1="614" y1="452" x2="780" y2="452" class="flow"/>
+  <rect x="628" y="420" width="128" height="24" fill="#F7F7F7"/>
+  <text x="692" y="438" text-anchor="middle" class="mono lbl">--mode {mode}</text>
+
+  <!-- run_benchmark -> vLLM -->
+  <path d="M893,422 C945,352 1030,330 1108,330" class="flow"/>
+  <text x="846" y="318" class="mono lbl">POST /v1/chat/completions</text>
+
+  <!-- vLLM -> run_benchmark -->
+  <path d="M1126,370 C1070,430 985,475 920,484" class="flow"/>
+  <text x="962" y="510" class="mono lbl">tokens + timing</text>
+
+  <!-- vLLM -> AIC100 -->
+  <line x1="1248" y1="330" x2="1384" y2="330" class="flow"/>
+  <text x="1316" y="318" text-anchor="middle" class="mono lbl">runs on</text>
+
+  <!-- run_benchmark -> results -->
+  <line x1="850" y1="574" x2="850" y2="622" class="flow"/>
+
+  <!-- results -> analyze -->
+  <line x1="888" y1="680" x2="1066" y2="680" class="flow"/>
+  <text x="904" y="666" class="mono lbl">one per mode</text>
+
+  <!-- analyze -> terminal -->
+  <path d="M1120,740 C1060,870 720,870 616,700" class="flow"/>
+  <text x="884" y="862" text-anchor="middle" class="mono lbl">comparison table + chart</text>
+</svg>

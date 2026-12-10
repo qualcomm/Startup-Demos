@@ -1,0 +1,33 @@
+#===-- baseline.yaml -----------------------------------------------------===//
+# Part of the Startup-Demos Project, under the MIT License
+# See https://github.com/qualcomm/Startup-Demos/blob/main/LICENSE.txt
+# for license information.
+# Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+# SPDX-License-Identifier: MIT License
+#===----------------------------------------------------------------------===//
+
+# Baseline decoding mode (no speculative decoding).
+#
+# All three modes (baseline, draft_sd, and pld) intentionally share
+# the same QAIC device (device-group 1) and are benchmarked
+# sequentially, one server at a time, to ensure a fair and
+# apples-to-apples hardware comparison.
+#
+# Only server_args.port and server_args.model are read by
+# run_benchmark.py. The other fields mirror the server flags in
+# README Chapter 6 Step 1 and have no effect on their own.
+
+mode: baseline
+device: /dev/accel/accel1
+
+server_args:
+  host: "0.0.0.0"
+  port: 8000
+  device-group: 1
+  model: "meta-llama/Llama-3.1-8B-Instruct"
+  max-model-len: 4096
+  block-size: 16
+  quantization: mxfp6
+  kv-cache-dtype: auto
+  disable-sliding-window: true
+  max-num-seqs: 16
